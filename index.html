@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoo Nights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══ LOADING ══ -->
+  <div id="screen-loading">
+    <div class="load-inner">
+      <div class="load-logo">🦁</div>
+      <h1 class="title-font load-title">ZOO NIGHTS</h1>
+      <div class="load-bar-wrap"><div id="load-bar"></div></div>
+      <p id="load-msg">Connecting to zoo security...</p>
+    </div>
+  </div>
+
+  <!-- ══ MAIN MENU ══ -->
+  <div id="screen-menu" class="hidden">
+    <div id="menu-bg"></div>
+    <nav id="menu-nav">
+      <button class="menu-item" id="btn-start">Start Game</button>
+      <button class="menu-item" id="btn-extras">Extras</button>
+      <button class="menu-item" id="btn-readme">Read Me</button>
+      <button class="menu-item" id="btn-options">Options</button>
+      <button class="menu-item" id="btn-quit">Quit</button>
+    </nav>
+    <div id="menu-version">V.1</div>
+    <div id="menu-star-1" class="menu-star star-1 hidden" title="Completed Night 5">⭐</div>
+    <div id="menu-star-2" class="menu-star star-2 hidden" title="Completed Night 6">⭐</div>
+  </div>
+
+  <!-- ══ EXTRAS ══ -->
+  <div id="screen-extras" class="hidden">
+    <div class="overlay-bg dark-bg"></div>
+    <div class="panel-content extras-content">
+      <button class="back-btn" id="btn-back-extras">← Back</button>
+      <h2 class="title-font panel-title">EXTRAS</h2>
+      <div id="extras-tabs" class="extras-tabs">
+        <button class="extras-tab active" data-tab="characters">Characters</button>
+        <button class="extras-tab" data-tab="locations">Locations</button>
+        <button class="extras-tab hidden" id="extras-tab-nightmare" data-tab="nightmare">☠ Nightmare</button>
+      </div>
+      <div id="extras-characters" class="extras-grid"></div>
+      <div id="extras-locations"  class="extras-grid hidden"></div>
+      <div id="extras-nightmare"  class="extras-grid hidden">
+        <div class="nightmare-card">
+          <div class="nightmare-icon">☠</div>
+          <h3 class="title-font nightmare-title">NIGHTMARE NIGHT</h3>
+          <p class="nightmare-desc">You've proven yourself. Now face them at full strength. Darker. Faster. Unforgiving.</p>
+          <button class="menu-item sm" id="btn-start-nightmare">ENTER NIGHTMARE</button>
+        </div>
+      </div>
+      <div id="extras-lightbox" class="hidden">
+        <div id="lightbox-bg"></div>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-label"></p>
+        <button id="lightbox-close">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPTIONS ══ -->
+  <div id="screen-options" class="hidden">
+    <div class="overlay-bg dark-bg"></div>
+    <div class="panel-content options-content">
+      <button class="back-btn" id="btn-options-back">← Back</button>
+      <h2 class="title-font panel-title">OPTIONS</h2>
+
+      <div class="opt-row">
+        <span class="opt-label">VOLUME</span>
+        <input type="range" id="opt-vol" min="0" max="100" step="1" value="75" title="Volume">
+        <span class="opt-val" id="opt-vol-val">75%</span>
+      </div>
+      <div class="opt-row">
+        <span class="opt-label">BRIGHTNESS</span>
+        <input type="range" id="opt-bri" min="10" max="100" step="1" value="100" title="Brightness">
+        <span class="opt-val" id="opt-bri-val">100%</span>
+      </div>
+
+      <div class="opt-btn-row">
+        <button class="menu-item sm" id="btn-fullscreen">FULLSCREEN</button>
+        <button class="menu-item sm opt-danger" id="btn-restart-progress">RESET TO NIGHT 1</button>
+        <button class="menu-item sm" id="btn-options-save">SAVE &amp; BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ README ══ -->
+  <div id="screen-readme" class="hidden">
+    <div class="overlay-bg dark-bg"></div>
+    <div class="panel-content">
+      <button class="back-btn" id="btn-back-readme">← Back</button>
+      <h2 class="title-font panel-title">READ ME</h2>
+      <pre id="readme-text" class="readme-text">Loading...</pre>
+    </div>
+  </div>
+
+  <!-- ══ PHONE CALL ══ -->
+  <div id="screen-phone" class="hidden">
+    <div class="phone-wrap">
+      <div class="phone-icon">📞</div>
+      <p class="phone-caller">RANGER DAVE</p>
+      <p id="phone-text" class="phone-text"></p>
+      <button id="skip-btn" class="skip-btn">SKIP ▶</button>
+    </div>
+  </div>
+
+  <!-- ══ NIGHT TITLE CARD ══ -->
+  <div id="night-title-card" class="hidden">
+    <p id="night-title-text">NIGHT 1</p>
+  </div>
+
+  <!-- ══ GAME ══ -->
+  <div id="screen-game" class="hidden">
+    <div id="office-view">
+      <div id="office-pan-container">
+        <img id="office-img" src="cameras/office/securityoffice.png" alt="Office">
+        <div id="door-anim"  class="office-anim door-side hidden"><img src="" alt="" id="door-anim-img"></div>
+        <div id="vent-anim"  class="office-anim vent-side hidden"><img src="" alt="" id="vent-anim-img"></div>
+        <div id="shock-flash" class="shock-flash hidden"></div>
+      </div>
+
+      <!-- LEFT CONTROLS — door side -->
+      <div id="left-controls" class="side-controls left-side-controls">
+        <div class="ctrl-label">DOOR</div>
+        <button id="btn-door" class="ctrl-btn door-ctrl">
+          <span class="ctrl-icon">🚪</span><span class="ctrl-text">CLOSE</span>
+        </button>
+        <div class="ctrl-label shock-label">SHOCK</div>
+        <button id="btn-shock-door" class="ctrl-btn shock-ctrl" title="Shock door [Z]">
+          <span class="ctrl-icon">⚡</span><span class="ctrl-text">ZAP</span>
+        </button>
+        <div id="shock-door-cd" class="cooldown-bar hidden"></div>
+      </div>
+
+      <!-- RIGHT CONTROLS — vent side -->
+      <div id="right-controls" class="side-controls right-side-controls">
+        <div class="ctrl-label">VENT</div>
+        <button id="btn-vent" class="ctrl-btn vent-ctrl">
+          <span class="ctrl-icon">🔩</span><span class="ctrl-text">CLOSE</span>
+        </button>
+        <div class="ctrl-label shock-label">SHOCK</div>
+        <button id="btn-shock-vent" class="ctrl-btn shock-ctrl" title="Shock vent [X]">
+          <span class="ctrl-icon">⚡</span><span class="ctrl-text">ZAP</span>
+        </button>
+        <div id="shock-vent-cd" class="cooldown-bar hidden"></div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div class="hud-block">
+          <span class="hud-label">POWER</span>
+          <div class="power-bar-wrap"><div id="power-bar"></div></div>
+          <span id="power-pct">100%</span>
+        </div>
+        <div class="hud-center">
+          <span id="clock-display" class="clock">12 AM</span>
+          <span class="hud-label">NIGHT <span id="night-display">1</span></span>
+        </div>
+        <div class="hud-block hud-right">
+          <span class="hud-label">DRAW</span>
+          <div class="usage-dots">
+            <div class="udot always-on" title="Base"></div>
+            <div class="udot" id="ud-door" title="Door"></div>
+            <div class="udot" id="ud-vent" title="Vent"></div>
+            <div class="udot" id="ud-cam"  title="Cameras"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONITOR TABS — big FNAF2 style -->
+      <div id="monitor-tabs">
+        <button id="cam-lift-btn" class="monitor-tab tab-cams">
+          <span class="tab-icon">📷</span>
+          <span class="tab-label">MONITOR</span>
+          <span class="tab-key">[SPACE]</span>
+        </button>
+        <button id="reboot-lift-btn" class="monitor-tab tab-systems">
+          <span class="tab-icon">⚙️</span>
+          <span class="tab-label">SYSTEMS</span>
+          <span class="tab-key">[SHIFT]</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- REBOOT PANEL -->
+    <div id="reboot-view" class="hidden">
+      <div id="reboot-panel">
+        <div class="reboot-header">
+          <span class="reboot-title">⚙ SYSTEM CONTROL</span>
+          <button id="close-reboot-btn">✕</button>
+        </div>
+        <p class="reboot-sub">Systems fail with overuse. Reboot to restore.</p>
+
+        <div class="reboot-sys-row">
+          <span class="reboot-sys-label">CAMERAS</span>
+          <span class="reboot-status" id="reboot-status-cameras">OK</span>
+          <div class="reboot-prog-wrap hidden" id="reboot-prog-cameras"><div class="reboot-prog-fill"></div></div>
+          <button class="reboot-btn" id="reboot-btn-cameras" disabled>REBOOT</button>
+        </div>
+        <div class="reboot-sys-row">
+          <span class="reboot-sys-label">DOORS</span>
+          <span class="reboot-status" id="reboot-status-doors">OK</span>
+          <div class="reboot-prog-wrap hidden" id="reboot-prog-doors"><div class="reboot-prog-fill"></div></div>
+          <button class="reboot-btn" id="reboot-btn-doors" disabled>REBOOT</button>
+        </div>
+        <div class="reboot-sys-row">
+          <span class="reboot-sys-label">SHOCK</span>
+          <span class="reboot-status" id="reboot-status-shock">OK</span>
+          <div class="reboot-prog-wrap hidden" id="reboot-prog-shock"><div class="reboot-prog-fill"></div></div>
+          <button class="reboot-btn" id="reboot-btn-shock" disabled>REBOOT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMERA MONITOR -->
+    <div id="camera-view" class="hidden">
+      <div id="cam-feed">
+        <div id="cam-feed-bg"></div>
+        <div id="cam-feed-anim"></div>
+        <div id="cam-static"></div>
+        <div id="cam-label"></div>
+        <div class="feed-scanlines"></div>
+        <div id="cam-flicker"></div>
+      </div>
+      <div id="minimap-panel">
+        <p class="minimap-title">📡 CAM SELECT</p>
+        <div id="minimap">
+          <!-- Row: Lion -->
+          <div class="mm-row mm-center">
+            <button class="csb" data-cam="lion"><span>🦁</span>Lion Den</button>
+          </div>
+          <div class="mm-conn"><span></span><span>│</span><span></span></div>
+          <!-- Row: Hippo / Plaza / Zebra -->
+          <div class="mm-row">
+            <button class="csb" data-cam="hippo"><span>🦛</span>Hippo Den</button>
+            <button class="csb" data-cam="plaza"><span>🏛️</span>Zoo Plaza</button>
+            <button class="csb" data-cam="zebra"><span>🦓</span>Zebra Den</button>
+          </div>
+          <!-- Row: Giraffe / Bathroom (sub) -->
+          <div class="mm-row mm-sub">
+            <button class="csb" data-cam="giraffe"><span>🦒</span>Giraffe Den</button>
+            <div class="mm-spacer"></div>
+            <button class="csb" data-cam="bathroom"><span>🚻</span>Bathroom</button>
+          </div>
+          <div class="mm-conn"><span></span><span>│</span><span></span></div>
+          <!-- Row: Arcade / Hallway / Ticket -->
+          <div class="mm-row">
+            <button class="csb" data-cam="arcade"><span>🕹️</span>Arcade</button>
+            <button class="csb" data-cam="hallway"><span>🚶</span>Hallway</button>
+            <button class="csb" data-cam="ticket"><span>🎟️</span>Entrance</button>
+          </div>
+          <div class="mm-conn"><span>│</span><span></span><span>│</span></div>
+          <!-- Row: Outside / Vent -->
+          <div class="mm-row">
+            <button class="csb" data-cam="outside"><span>🔒</span>Outside Off.</button>
+            <div class="mm-spacer"></div>
+            <button class="csb" data-cam="vent"><span>🌀</span>Vent Cam</button>
+          </div>
+          <div class="mm-conn"><span>│</span><span></span><span>│</span></div>
+          <div class="mm-row office-row">
+            <div class="office-node">← L.DOOR</div>
+            <div class="mm-spacer"></div>
+            <div class="office-node">VENT →</div>
+          </div>
+        </div>
+        <button id="lower-cam-btn">▼ LOWER MONITOR</button>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-box">
+        <h2 class="title-font">PAUSED</h2>
+        <button class="menu-item sm" id="btn-resume">Resume</button>
+        <button class="menu-item sm" id="btn-pause-menu">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- JUMPSCARE -->
+    <div id="jumpscare-overlay" class="hidden">
+      <img id="jumpscare-img" src="" alt="">
+    </div>
+
+    <!-- POWER OUT -->
+    <div id="power-out" class="hidden">
+      <img id="powerout-img" src="cameras/office/securityofficedark.png" alt="Power Out">
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameover-screen" class="hidden">
+      <div class="end-card lose-card">
+        <div class="end-icon">💀</div>
+        <h2 class="title-font">GAME OVER</h2>
+        <p>You were caught by <strong id="lose-name">Leo</strong>.</p>
+        <div class="end-btns">
+          <button class="night-btn hard" id="btn-retry">Try Again</button>
+          <button class="night-btn" id="btn-lose-menu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIN -->
+  <div id="win-screen" class="hidden">
+    <div class="end-card win-card">
+      <div class="end-icon">☀️</div>
+      <h2 class="title-font">6 AM!</h2>
+      <p>You survived <strong>Night <span id="win-night">1</span></strong>.</p>
+      <p class="end-sub">The animals are back in their enclosures. For now.</p>
+      <div class="end-btns">
+        <button class="night-btn" id="btn-next-night">Next Night →</button>
+        <button class="night-btn" id="btn-win-menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NIGHT 5 CONGRATS -->
+  <div id="congrats-screen" class="hidden">
+    <div class="end-card congrats-card">
+      <div class="end-icon">⭐</div>
+      <h2 class="title-font congrats-title">CONGRATULATIONS</h2>
+      <p class="congrats-main">You survived all five nights.</p>
+      <p class="end-sub">One last night awaits.</p>
+      <div class="congrats-star-row">
+        <span class="big-star">⭐</span>
+        <span class="congrats-star-label">NIGHT 5 COMPLETE</span>
+      </div>
+      <div class="end-btns">
+        <button class="night-btn" id="btn-congrats-night6">Night 6 →</button>
+        <button class="night-btn" id="btn-congrats-menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NIGHT 6 / NIGHTMARE CONGRATS -->
+  <div id="nightmare-congrats-screen" class="hidden">
+    <div class="end-card nightmare-congrats-card">
+      <div class="end-icon">⭐⭐</div>
+      <h2 class="title-font nightmare-congrats-title">YOU BEAT THE ZOO</h2>
+      <p class="congrats-main">Every night. Every animal. You faced them all.</p>
+      <p class="end-sub">Nightmare Night is now unlocked in Extras.</p>
+      <div class="congrats-star-row">
+        <span class="big-star">⭐</span><span class="big-star">⭐</span>
+        <span class="congrats-star-label">ALL NIGHTS COMPLETE</span>
+      </div>
+      <div class="end-btns">
+        <button class="night-btn" id="btn-nm-congrats-menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="animatronics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
